@@ -2,12 +2,14 @@ package com.ryan.caraoucoroa
 
 import android.os.Bundle
 import android.widget.Button
+import android.widget.ImageView
 import android.widget.RadioGroup
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import kotlin.random.Random
 
 class MainActivity : AppCompatActivity() {
     private var acertos = 0
@@ -24,6 +26,7 @@ class MainActivity : AppCompatActivity() {
         }
         val txtCara = findViewById<TextView>(R.id.rbCara)
         val txtCoroa = findViewById<TextView>(R.id.rbCoroa)
+        val imgMoeda = findViewById<ImageView>(R.id.imgMoeda)
         val rgEscolha = findViewById<RadioGroup>(R.id.rgEscolha)
         val btnjogar = findViewById<Button>(R.id.btnJogar)
         val btnReiniciar = findViewById<Button>(R.id.btnReiniciar)
@@ -38,6 +41,12 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
+        val sorteio = Random.nextInt(until = 2)
+        if (sorteio == 0){
+            imgMoeda.setImageResource(R.drawable.cara)
+        }else{
+            imgMoeda.setImageResource(R.drawable.coroa)
+        }
 
     }
 }
