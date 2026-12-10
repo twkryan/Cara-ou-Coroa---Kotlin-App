@@ -39,14 +39,25 @@ class MainActivity : AppCompatActivity() {
             }else{
                 1
             }
+
+            val sorteio = Random.nextInt(until = 2)
+            if (sorteio == 0){
+                imgMoeda.setImageResource(R.drawable.cara)
+            }else{
+                imgMoeda.setImageResource(R.drawable.coroa)
+            }
+
+            if(escolha == sorteio){
+                acertos++
+            }else{
+                erros++
+            }
+            txtAcertos.text = "Acertos: $acertos"
+            txtErros.text = "Erros: $erros"
+
         }
 
-        val sorteio = Random.nextInt(until = 2)
-        if (sorteio == 0){
-            imgMoeda.setImageResource(R.drawable.cara)
-        }else{
-            imgMoeda.setImageResource(R.drawable.coroa)
-        }
+
 
     }
 }
